@@ -1978,6 +1978,15 @@ body.guest-pointer-lock :is(webview, iframe) {
   font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', var(--dt-font-sans);
 }
 
+:root:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+[data-slot='composer-rich-input']:lang(ko) {
+  font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', var(--dt-font-sans);
+}
+
 [data-slot='composer-rich-input']:lang(ja) {
   font-family: 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', var(--dt-font-sans);
 }

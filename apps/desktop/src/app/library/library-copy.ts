@@ -216,6 +216,65 @@ const es: LibraryCopy = {
   imageUnavailable: 'Imagen no disponible'
 }
 
+const ko: LibraryCopy = {
+  summary: (items, time) => `항목 ${items}개 · 업데이트: ${time}`,
+  tabs: {
+    all: '전체',
+    image: '이미지',
+    file: '파일',
+    link: '링크'
+  },
+  search: {
+    all: '라이브러리 검색',
+    image: '이미지 검색',
+    file: '파일 검색',
+    link: '링크 검색'
+  },
+  refresh: '새로고침',
+  refreshing: '새로고침 중',
+  viewAll: '모두 보기',
+  columns: {
+    name: '이름',
+    location: '위치',
+    path: '경로',
+    url: 'URL',
+    chat: '대화'
+  },
+  range: (start, end, total, tab) =>
+    `${{ all: '항목', image: '이미지', file: '파일', link: '링크' }[tab]} ${total}개 중 ${start}–${end}`,
+  pages: '페이지',
+  page: page => `${page}페이지`,
+  previousPage: '이전 페이지',
+  nextPage: '다음 페이지',
+  position: (index, total) => `${index} / ${total}`,
+  previousImage: '이전 이미지',
+  nextImage: '다음 이미지',
+  meta: {
+    chat: '대화',
+    created: '생성일',
+    path: '경로'
+  },
+  copyPath: '경로 복사',
+  download: '다운로드',
+  openChat: '대화 열기',
+  close: '닫기',
+  zoomIn: '확대',
+  zoomOut: '축소',
+  fit: '화면에 맞춤',
+  enlarge: '원본 크기로 열기',
+  imageSource: (type, chat, when) => `${type} · 출처: “${chat}” · ${when}`,
+  thumbnails: '이미지',
+  emptyTitle: '아직 아무것도 없습니다',
+  emptyDescription: '최근 대화의 이미지, 파일, 링크가 여기에 표시됩니다.',
+  noMatchesTitle: '일치하는 항목이 없습니다',
+  noMatchesDescription: query => `“${query}” 검색어와 일치하는 항목이 없습니다.`,
+  errorTitle: '라이브러리를 불러오지 못했습니다',
+  errorDescription: '대화를 확인하지 못했습니다. 이전에 찾은 항목은 그대로 표시됩니다.',
+  retry: '다시 시도',
+  loading: '라이브러리 불러오는 중',
+  imageUnavailable: '이미지를 표시할 수 없음'
+}
+
 const ja: LibraryCopy = {
   summary: (items, time) => `${items} 件${time ? ` · ${time} に更新` : ''}`,
   tabs: { all: 'すべて', image: '画像', file: 'ファイル', link: 'リンク' },
@@ -411,7 +470,7 @@ const ar: LibraryCopy = {
   imageUnavailable: 'الصورة غير متاحة'
 }
 
-const COPY: Record<BundledLocale, LibraryCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, LibraryCopy> = { en, fr, de, es, ja, ko, zh, 'zh-hant': zhHant, ru, ar }
 
 export const libraryCopy = redesignCopy('library', COPY)
 

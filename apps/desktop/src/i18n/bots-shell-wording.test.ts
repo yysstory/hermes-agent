@@ -30,6 +30,18 @@ describe('Bot Mode wording per shell', () => {
     }
   })
 
+  it('localizes the bot roster, destructive actions and local machine without renaming a remote in Korean', () => {
+    register()
+    const chat = (key: string, ...args: unknown[]) => translatePlugin(ID, 'ko', key, args, 'redesign')
+    expect(translatePlugin(ID, 'ko', 'roster.title', [], 'classic')).toBe('봇')
+    expect(chat('roster.title')).toBe('에이전트')
+    expect(translatePlugin(ID, 'ko', 'group.disbandAction', [], 'classic')).toBe('해산')
+    expect(chat('group.disbandAction')).toBe('그룹 대화 삭제')
+    expect(chat('crossGateway.gatewayPeer', 'This device', true)).toContain('이 기기')
+    expect(chat('crossGateway.gatewayPeer', 'Lab box', false)).toContain('Lab box')
+    expect(chat('canonical.stopGroup')).toContain(chat('canonical.stopShort'))
+  })
+
   // The redesign names the destructive group chat action "Delete group chat" everywhere it is
   // offered, confirmed, retried or reported; classic keeps "Disband".
   const disbandVerb: Record<string, RegExp> = {
@@ -40,6 +52,7 @@ describe('Bot Mode wording per shell', () => {
     es: /disol|disuel/i,
     fr: /dissou|dissol/i,
     ja: /解散/,
+    ko: /해산/,
     ru: /распус|роспуск/i,
     zh: /解散/,
     'zh-hant': /解散/

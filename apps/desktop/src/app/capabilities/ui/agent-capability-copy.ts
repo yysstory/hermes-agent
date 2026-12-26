@@ -250,6 +250,52 @@ const COPY: Record<BundledLocale, AgentCapabilityCopy> = {
       inAppDesc: 'Los plugins de escritorio valen para todos los agentes a la vez. Cambiarlos o quitarlos aquí afecta a todos.'
     }
   },
+  ko: {
+    showAll: count => `${count}개 모두 보기`,
+    moreTools: count => `+${count}개 더`,
+    less: '간략히',
+    notAdded: '이 에이전트에 추가되지 않음',
+    notAddedDesc: '카탈로그에는 있지만 이 에이전트에는 아직 없습니다.',
+    tools: {
+      summary: (toolsets, tools) =>
+        `도구 모음 ${toolsets}개 켜짐 · 도구 ${tools}개. 이 에이전트가 쓰면 안 되는 것은 끄세요.`,
+      bannerTitle: '카탈로그에 도구 모음이 더 있습니다',
+      bannerBody: '검색, 미디어, 데스크톱 제어 등이 모두 내장되어 있습니다.',
+      onDesc: '도구 모음을 켜거나 끄면 그 안의 도구도 모두 함께 켜지거나 꺼집니다.',
+      offDesc: (shown, total) => `${total}개 중 ${shown}개 표시. 켜면 이 에이전트가 해당 도구를 쓸 수 있습니다.`,
+      otherKeys: '기타'
+    },
+    skills: {
+      summary: count => `이 에이전트에서 스킬 ${count}개가 켜져 있습니다. 쓰면 안 되는 스킬은 끄세요.`,
+      bannerTitle: '이 에이전트에 새 전문 지식을 더하세요',
+      bannerBody: count => `바로 쓸 수 있는 스킬 ${count}개, 클릭 한 번으로 추가하세요.`,
+      browse: '스킬 카탈로그 둘러보기',
+      builtIn: '내장',
+      builtInDesc: (shown, total) => `모든 에이전트에 기본으로 들어 있습니다. ${total}개 중 ${shown}개 표시.`,
+      added: '카탈로그에서 추가함',
+      addedDesc: '이 에이전트에만 설치됩니다. 제거해도 다른 에이전트에는 영향이 없습니다.'
+    },
+    connectors: {
+      bannerTitle: '사용하는 앱을 대화로 가져오세요',
+      bannerBody: '한 번 로그인하면 모든 에이전트에서 사용할 수 있습니다.',
+      browse: '앱 연결 및 MCP 서버 추가',
+      connected: '연결된 앱',
+      connectedDesc: '한 번 로그인하면 모든 에이전트에 적용됩니다. 이 에이전트가 쓰면 안 되는 앱은 끄세요.',
+      servers: 'MCP 서버',
+      serversDesc: '이 에이전트에만 설치되며, 서버 주소와 인수도 따로 설정됩니다.',
+      addServer: 'MCP 서버 추가'
+    },
+    plugins: {
+      bannerTitle: '플러그인으로 Hermes를 확장하세요',
+      bannerBody: count => `Nous와 커뮤니티가 만든 플러그인 ${count}개.`,
+      browse: '플러그인 카탈로그 둘러보기',
+      onAgent: '이 에이전트에 설치됨',
+      onAgentDesc: '이 에이전트가 가진 플러그인 사본입니다. 여기서 제거해도 다른 에이전트에는 영향이 없습니다.',
+      inApp: '앱에서 실행',
+      inAppDesc:
+        '데스크톱 플러그인은 모든 에이전트에 한꺼번에 적용됩니다. 여기서 켜고 끄거나 제거하면 모든 에이전트에 반영됩니다.'
+    }
+  },
   ja: {
     showAll: count => `すべて表示（${count}）`,
     moreTools: count => `+${count}件`,

@@ -55,6 +55,20 @@ const COPY: Record<BundledLocale, AppearanceOverviewCopy> = {
     artworkDisabledNote: '背景圖案僅在預設的 Portal 主題中可用。',
     switchToPortal: '切換到 Portal'
   },
+  ko: {
+    intro: 'Hermes 화면을 원하는 대로 바꿔 보세요. 화면 설정은 모두 이 페이지에 있습니다.',
+    reading: '읽기 및 표시',
+    size: '글자 크기',
+    sizeDescription: '대화 글자와 입력창의 크기를 조절합니다.',
+    defaultBadge: '기본',
+    languageDescription: '화면에 표시할 언어입니다. 대화는 입력한 언어로 이어집니다.',
+    tips: '팁 및 둘러보기',
+    tipsDescription: '앱에 익숙해지는 동안 가끔 힌트를 보여 줍니다. 30일 뒤 자동으로 꺼집니다.',
+    artwork: '배경 그림',
+    artworkDescription: '앱 배경에 그림을 표시합니다. 끄면 질감이 있는 기본 배경만 남습니다.',
+    artworkDisabledNote: '배경 그림은 기본 Portal 테마에서만 사용할 수 있습니다.',
+    switchToPortal: 'Portal 테마로 전환'
+  },
   ja: {
     intro: 'Hermes の外観を選びます。外観の設定はすべてこのページにあります。',
     reading: '文字と表示', size: '文字サイズ',

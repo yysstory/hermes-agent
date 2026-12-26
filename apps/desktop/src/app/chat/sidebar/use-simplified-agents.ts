@@ -5,7 +5,7 @@ import { $apiRequestScope } from '@/api/client'
 import type { DesktopConnectionKind } from '@/global'
 import type { SessionInfo } from '@/hermes'
 import { useI18n } from '@/i18n'
-import { connectionMachineName, qualifiedAgentLabel } from '@/lib/machine-label'
+import { connectionMachineName, displayMachineLabel, qualifiedAgentLabel } from '@/lib/machine-label'
 import { isBrowserHostedDesktop } from '@/lib/platform'
 import { $botMeta, type BotMetaSnapshot } from '@/plugins/hermes-bots/data'
 import { agentSidebarKey, type AgentSidebarOwner } from '@/store/agent-sidebar-preferences'
@@ -138,6 +138,7 @@ function useMachineLabel(owner: string | null) {
   const roster = useStore($fleetRoster)
   const registry = useStore($connectionsRegistry)
   const localTitle = t.settings.gateway.webappHostTitle
+  const thisDevice = t.commandCenter.thisDevice
 
   // A stable identity so the agent roster's memo key below only changes when a label could.
   return useCallback(
@@ -145,13 +146,13 @@ function useMachineLabel(owner: string | null) {
       const registered = registry?.connections.find(connection => connection.id === connectionId)
 
       if (registered?.label) {
-        return registered.label
+        return displayMachineLabel(connectionId, registered.label, thisDevice)
       }
 
       const label = rosterLabel ?? roster?.sources.find(source => source.connectionId === connectionId)?.label
 
       if (!label) {
-        return gatewayLabel(connectionId ?? 'local', registry, localTitle)
+        return displayMachineLabel(connectionId, gatewayLabel(connectionId ?? 'local', registry, localTitle), thisDevice)
       }
 
       const address =
@@ -159,9 +160,9 @@ function useMachineLabel(owner: string | null) {
           ? new URL(registered.url).host
           : registered?.host || (connectionId === owner && isBrowserHostedDesktop() ? window.location.host : '')
 
-      return label === address ? localTitle : label
+      return label === address ? localTitle : displayMachineLabel(connectionId, label, thisDevice)
     },
-    [localTitle, owner, registry, roster]
+    [localTitle, owner, registry, roster, thisDevice]
   )
 }
 

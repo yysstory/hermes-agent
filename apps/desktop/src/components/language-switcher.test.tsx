@@ -19,7 +19,10 @@ describe('LanguageSwitcher', () => {
     vi.restoreAllMocks()
   })
 
-  it('persists language changes through display.language config', async () => {
+  it.each([
+    ['日本語', 'ja'],
+    ['한국어', 'ko']
+  ])('persists %s through display.language config', async (endonym, locale) => {
     const saveConfig = vi.fn().mockResolvedValue({ ok: true })
     const latestConfig: HermesConfigRecord = { display: { language: 'en', skin: 'slate' } }
 
@@ -39,10 +42,10 @@ describe('LanguageSwitcher', () => {
     })
 
     fireEvent.click(screen.getByRole('button', { name: 'Switch language' }))
-    fireEvent.click(screen.getByRole('option', { name: /日本語/i }))
+    fireEvent.click(screen.getByRole('option', { name: new RegExp(endonym) }))
 
     await waitFor(() => expect(saveConfig).toHaveBeenCalledTimes(1))
-    expect(saveConfig).toHaveBeenCalledWith({ display: { language: 'ja', skin: 'slate' } })
+    expect(saveConfig).toHaveBeenCalledWith({ display: { language: locale, skin: 'slate' } })
   })
 
   it('lists a registered language by endonym, renders its pack, and writes its id to display.language', async () => {

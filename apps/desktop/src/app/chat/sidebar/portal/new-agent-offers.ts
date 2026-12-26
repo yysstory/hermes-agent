@@ -4,6 +4,7 @@ import type { AgentSettingsOwner } from '@/app/agent-settings/data'
 import { agentMachine } from '@/app/agent-settings/landing'
 import type { DesktopAgentRoster, DesktopConnectionsRegistry } from '@/global'
 import { useI18n } from '@/i18n'
+import { displayMachineLabel } from '@/lib/machine-label'
 import { $cloudDialFailures } from '@/store/cloud-dial-failure'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $connectionSockets } from '@/store/connection-sockets'
@@ -200,7 +201,8 @@ export function useNewAgentOffers({ agents, owner }: ReturnType<typeof useSimpli
         roster,
         machineRowFacts(connectionId, registry, failures, sockets)
       )
-      const machine = { connectionId, label, selected, state }
+      const title = displayMachineLabel(machineKey, label, t.commandCenter.thisDevice)
+      const machine = { connectionId, label: title, selected, state }
       const waitingFor = (waiting: string) => ({ ...machine, tip: `${t.profiles.newProfile} · ${waiting}`, waiting })
 
       if (state !== 'open') {

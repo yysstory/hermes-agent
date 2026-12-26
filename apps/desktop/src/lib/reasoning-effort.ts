@@ -1,5 +1,6 @@
 import { DEFAULT_REASONING_EFFORT, isReasoningEffort, type ReasoningEffort } from '@hermes/shared'
 
+import type { I18nContextValue } from '@/i18n'
 import { normalize } from '@/lib/text'
 
 /** An effort list without `persistent` unless the route offers it (GPT-6.3 Astra Persistent mode).
@@ -47,15 +48,29 @@ export function reasoningEffortClamp(
 
 /** Compact label; a clamped pick shows both ends ("Ultra→Max") so the pill
  *  never presents a Hermes step as a wire level the route does not have. */
-export function reasoningEffortLabel(effort: string, wire?: string): string {
+export function reasoningEffortLabel(
+  effort: string,
+  wire?: string,
+  i18n?: Pick<I18nContextValue, 'locale' | 't'>
+): string {
   const key = normalize(effort)
   const clamp = reasoningEffortClamp(effort, wire)
+  // Korean menu labels already fit a compact control. Keep both ends of a clamp localized.
+  const short = (level: string) => {
+    if (i18n?.locale === 'ko') {
+      if (level === 'none') {
+        return i18n.t.common.off
+      }
 
-  if (clamp) {
-    return `${SHORT_LABELS[clamp.effort]}→${SHORT_LABELS[clamp.wire]}`
+      if (isReasoningEffort(level)) {
+        return i18n.t.shell.modelOptions[level]
+      }
+    }
+
+    return SHORT_LABELS[level] ?? effort
   }
 
-  return key ? (SHORT_LABELS[key] ?? effort) : ''
+  return clamp ? `${short(clamp.effort)}→${short(clamp.wire)}` : key ? short(key) : ''
 }
 
 /** Thinking is on unless a level explicitly says otherwise; an empty value

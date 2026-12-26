@@ -11,8 +11,9 @@ import type { PluginLocaleBundles } from '@hermes/plugin-sdk'
 
 import { russianNoun } from './group-chat-locales'
 import type { BotsMessages } from './i18n-messages'
+import { koRedesign } from './ko'
 
-type BotsWording = { [Namespace in keyof BotsMessages]?: Partial<BotsMessages[Namespace]> }
+export type BotsWording = { [Namespace in keyof BotsMessages]?: Partial<BotsMessages[Namespace]> }
 
 function arabicAgents(count: number, dual = 'وكيلان'): string {
   return count === 0
@@ -1812,6 +1813,7 @@ const es: BotsWording = {
 export const BOTS_REDESIGN_WORDING: PluginLocaleBundles = {
   en,
   ja,
+  ko: koRedesign,
   zh,
   'zh-hant': zhHant,
   ar,

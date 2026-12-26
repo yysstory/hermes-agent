@@ -62,6 +62,18 @@ const copy: Record<BundledLocale, Copy> = {
     failed: 'No se pudieron descargar o verificar estas herramientas.',
     removeFailed: 'No se pudieron eliminar estas herramientas. Puede que un agente aún las esté usando.'
   },
+  ko: {
+    title: '명령 실행과 컴퓨터 조작',
+    commands: '명령 실행',
+    computerUse: '컴퓨터 조작',
+    offer: (tools, megabytes) =>
+      `허용한 에이전트가 이 컴퓨터에서 작업하는 데 필요한 ${tools}(약 ${megabytes}MB)를 GitHub에서 다운로드합니다. 설치해도 이 컴퓨터에 접근할 권한은 생기지 않습니다.`,
+    downloading: percent => `다운로드 중… ${percent}%`,
+    installed: '설치되어 있습니다. 새 대화부터 사용할 수 있습니다.',
+    cancelled: '다운로드를 취소했습니다.',
+    failed: '도구를 다운로드하거나 검증하지 못했습니다.',
+    removeFailed: '도구를 제거하지 못했습니다. 에이전트가 아직 사용 중일 수 있습니다.'
+  },
   ja: {
     title: 'コマンドとコンピューター操作',
     commands: 'コマンド',

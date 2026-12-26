@@ -1,5 +1,6 @@
 import { useI18n } from '@/i18n'
 import { redesignCopy } from '@/i18n/redesign-copy'
+import { simplifiedAgentsCopy } from '@/i18n/simplified-agents'
 import type { BundledLocale } from '@/i18n/types'
 import type { FirstTimeSplashPlace } from '@/store/first-time-splash'
 import type { PortalAccent } from '@/store/portal-accent'
@@ -32,7 +33,7 @@ export interface FirstTimeCopy {
       back: string
       color: string
       colors: Record<PortalAccent, string>
-      artwork: { title: string; selected: string; names: Record<Artwork, string> }
+      artwork: { title: string; none: string; selected: string; names: Record<Artwork, string> }
     }
     ready: string
     footnote: string
@@ -168,17 +169,9 @@ const en: FirstTimeCopy = {
       subtitle: 'Give it a task. It learns how you work and keeps going while you’re away.',
       back: 'Back',
       color: 'Color',
-      colors: {
-        blue: 'Blue',
-        violet: 'Violet',
-        pink: 'Pink',
-        red: 'Red',
-        orange: 'Orange',
-        yellow: 'Yellow',
-        green: 'Green',
-        cyan: 'Cyan'
-      },
+      colors: simplifiedAgentsCopy.en.avatar.colors,
       artwork: {
+        none: 'No background',
         title: 'Make it beautiful',
         selected: 'Selected',
         names: {
@@ -331,17 +324,9 @@ const fr: FirstTimeCopy = {
       subtitle: 'Confiez-lui une tâche. Il apprend votre façon de travailler et continue pendant votre absence.',
       back: 'Retour',
       color: 'Couleur',
-      colors: {
-        blue: 'Bleu',
-        violet: 'Violet',
-        pink: 'Rose',
-        red: 'Rouge',
-        orange: 'Orange',
-        yellow: 'Jaune',
-        green: 'Vert',
-        cyan: 'Cyan'
-      },
+      colors: simplifiedAgentsCopy.fr.avatar.colors,
       artwork: {
+        none: 'Aucun arrière-plan',
         title: 'Rendez-le beau',
         selected: 'Choisi',
         names: {
@@ -494,17 +479,9 @@ const de: FirstTimeCopy = {
       subtitle: 'Gib ihm eine Aufgabe. Er lernt, wie du arbeitest, und macht weiter, während du weg bist.',
       back: 'Zurück',
       color: 'Farbe',
-      colors: {
-        blue: 'Blau',
-        violet: 'Violett',
-        pink: 'Pink',
-        red: 'Rot',
-        orange: 'Orange',
-        yellow: 'Gelb',
-        green: 'Grün',
-        cyan: 'Cyan'
-      },
+      colors: simplifiedAgentsCopy.de.avatar.colors,
       artwork: {
+        none: 'Kein Hintergrund',
         title: 'Mach es schön',
         selected: 'Ausgewählt',
         names: {
@@ -658,17 +635,9 @@ const es: FirstTimeCopy = {
       subtitle: 'Dale una tarea. Aprende cómo trabajas y sigue mientras no estás.',
       back: 'Atrás',
       color: 'Color',
-      colors: {
-        blue: 'Azul',
-        violet: 'Violeta',
-        pink: 'Rosa',
-        red: 'Rojo',
-        orange: 'Naranja',
-        yellow: 'Amarillo',
-        green: 'Verde',
-        cyan: 'Cian'
-      },
+      colors: simplifiedAgentsCopy.es.avatar.colors,
       artwork: {
+        none: 'Sin fondo',
         title: 'Hazlo bonito',
         selected: 'Elegida',
         names: {
@@ -785,6 +754,163 @@ const es: FirstTimeCopy = {
   }
 }
 
+const ko: FirstTimeCopy = {
+  splash: {
+    eyebrow: 'Hermes Agent',
+    title: 'Hermes에 오신 것을 환영합니다',
+    subtitle: '작업을 맡겨 보세요. 내 업무 방식을 익히고, 자리를 비운 동안에도 계속 일합니다.',
+    listLabel: 'Hermes가 하는 일',
+    placeNames: {
+      connections: '연결'
+    },
+    lines: {
+      chats: {
+        line: '묻지만 말고 맡기세요.',
+        example: '예: “주요 경쟁사 5곳을 조사하고 가격을 비교해 줘. 출처도 알려 줘”'
+      },
+      agents: {
+        line: '전문가 팀입니다. 쓸수록 각자 더 똑똑해집니다.',
+        example: '예: 내 업계를 잘 아는 리서치 에이전트'
+      },
+      routines: {
+        line: '한 번만 설정하세요. Hermes가 계속 확인합니다.',
+        example: '예: 2인 예약석이 나왔을 때, 품절 상품이 다시 입고됐을 때'
+      },
+      connections: {
+        line: '매일 쓰는 앱을 연결하세요.',
+        example: '예: “Gmail을 확인해서 회의를 캘린더에 넣고, 회의록을 Slack에 올리고, Linear에 작업을 만들어 줘”'
+      }
+    },
+    style: {
+      title: '스타일 선택',
+      line: '테마를 정하고 Hermes 배경 그림을 선택하세요.',
+      action: '내 스타일로 꾸미기'
+    },
+    theme: {
+      eyebrow: '나의 Hermes',
+      title: '내 스타일로 꾸미기',
+      subtitle: '작업을 맡겨 보세요. 내 업무 방식을 익히고, 자리를 비운 동안에도 계속 일합니다.',
+      back: '뒤로',
+      color: '색상',
+      colors: simplifiedAgentsCopy.ko.avatar.colors,
+      artwork: {
+        none: '배경 없음',
+        title: '아름답게 꾸미기',
+        selected: '선택됨',
+        names: {
+          ascend: '상승',
+          cathedral: '대성당',
+          forest: '숲',
+          angel: '천사',
+          sword: '검',
+          throne: '왕좌',
+          lattice: '격자',
+          wing: '날개',
+          karborn: 'Karborn',
+          vanilla: '바닐라'
+        }
+      }
+    },
+    ready: '시작할 준비가 되셨나요?',
+    footnote: '탐색 영역 아무 곳이나 클릭하면 닫힙니다. 알림에서 다시 볼 수 있습니다.',
+    signUp: '가입하기',
+    lookAround: '둘러보기',
+    start: '시작하기',
+    webApp: {
+      title: 'Hermes는 브라우저에서도 쓸 수 있습니다',
+      body: '휴대폰을 비롯한 어떤 기기의 브라우저에서든 클라우드 컴퓨터의 에이전트를 열 수 있습니다.',
+      open: '브라우저에서 열기',
+      dismiss: '닫기'
+    }
+  },
+  tray: {
+    signUp: {
+      title: '시작할 준비가 되셨나요?',
+      description: '나만의 Hermes. 초기 설정은 1분 정도면 끝납니다.',
+      action: '가입하고 시작하기'
+    },
+    meet: {
+      title: 'Hermes 만나 보기',
+      description: '에이전트가 할 수 있는 일을 확인하세요.',
+      action: '열기'
+    },
+    checkIn: {
+      title: '지금까지 Hermes를 써 보니 어떠신가요?',
+      description: '잘 맞는 방식을 이어가거나 새로운 것을 시도해 보세요.',
+      action: '열기'
+    }
+  },
+  landing: {
+    title: 'Hermes Agent에 오신 것을 환영합니다',
+    titlePortal: 'Hermes Portal에 오신 것을 환영합니다',
+    signUp: '가입하고 시작하기',
+    placeholderIdeas: 'Hermes에게 작업을 맡겨 보세요',
+    placeholderRetired: '에이전트에게 작업을 맡겨 보세요',
+    back: '다시 오신 것을 환영합니다.',
+    subtitleRetired: '에이전트에게 어떤 일을 맡길까요?',
+    awayTitle: '다시 만나서 반갑습니다.',
+    awayLine: '대화와 라이브러리는 언제든 여기에서 볼 수 있습니다.'
+  },
+  account: {
+    title: '계정 만들기',
+    body: '200개 이상의 최신 모델과 내장 도구를 사용할 수 있습니다.'
+  },
+  held: {
+    you: '나',
+    hermes: 'Hermes',
+    justNow: '방금',
+    title: '제가 할 수 있습니다',
+    body: '가입하면 바로 시작하겠습니다. 나만의 에이전트가 1분 정도면 준비됩니다.',
+    signUp: '가입하고 시작하기'
+  },
+  recovery: {
+    eyebrow: '로그인 / 복구',
+    title: '다시 로그인해 보세요',
+    subtitleHeld: '로그인이 완료되기 전에 로그인 창이 닫혔습니다. 요청한 내용은 그대로 저장되어 있습니다.',
+    subtitle: '로그인이 완료되기 전에 로그인 창이 닫혔습니다.',
+    listLabel: '로그인 진행 상태',
+    account: '내 계정',
+    accountLine: 'Hermes와 Nous를 함께 쓰는 계정 하나',
+    unverified: '인증되지 않음',
+    request: '요청한 내용',
+    saved: '저장됨',
+    opening: 'Hermes 여는 중',
+    openingLine: '잠시만 기다려 주세요',
+    waiting: '대기 중',
+    tryAgain: '다시 시도',
+    otherEmail: '다른 이메일 사용',
+    expired: '이메일 링크가 만료되었나요?',
+    requestNew: '새 링크를 요청하세요.'
+  },
+  checkIn: {
+    eyebrow: '재방문 / 사용 소감',
+    title: '지금까지 Hermes를 써 보니 어떠신가요?',
+    subtitle: '잘 맞는 방식을 이어가거나 새로운 것을 시도해 보세요.',
+    listLabel: '해 볼 만한 것',
+    video: '동영상을 페이지로 만들기',
+    videoLine: '배운 내용을 저장하는 유용한 방법',
+    weekly: '매주 소식 받아 보기',
+    weeklyLine: '루틴이 관심 주제를 대신 챙겨 줍니다',
+    tour: '다시 둘러보기',
+    tourLine: '제품 소개 다시 열기',
+    try: '해 보기',
+    open: '열기',
+    goingWell: '잘 쓰고 있어요',
+    couldBeBetter: '아쉬운 점이 있어요',
+    dismiss: '닫기'
+  },
+  developerView: {
+    eyebrow: '상황별 제안 / 코드 감지됨',
+    title: '개발자 보기를 사용할까요?',
+    body: '에이전트가 일하는 모습을 지켜보세요. 사용하는 터미널, 파일, 변경 내용이 대화 옆에 표시됩니다.',
+    preview: '작업을 실시간으로 보기',
+    previewLine: '대화 옆에 터미널, 파일, 변경 내용 표시',
+    turnOn: '개발자 보기 켜기',
+    notNow: '나중에',
+    settingsNote: '설정에서 언제든 바꿀 수 있습니다.'
+  }
+}
+
 const ja: FirstTimeCopy = {
   splash: {
     eyebrow: 'Hermes Agent',
@@ -821,17 +947,9 @@ const ja: FirstTimeCopy = {
       subtitle: 'タスクを任せてください。あなたの働き方を学び、留守の間も進め続けます。',
       back: '戻る',
       color: 'カラー',
-      colors: {
-        blue: 'ブルー',
-        violet: 'バイオレット',
-        pink: 'ピンク',
-        red: 'レッド',
-        orange: 'オレンジ',
-        yellow: 'イエロー',
-        green: 'グリーン',
-        cyan: 'シアン'
-      },
+      colors: simplifiedAgentsCopy.ja.avatar.colors,
       artwork: {
+        none: '背景なし',
         title: '美しく彩る',
         selected: '選択中',
         names: {
@@ -984,17 +1102,9 @@ const zh: FirstTimeCopy = {
       subtitle: '交给它一个任务。它会了解你的工作方式，并在你离开时继续推进。',
       back: '返回',
       color: '颜色',
-      colors: {
-        blue: '蓝色',
-        violet: '紫色',
-        pink: '粉色',
-        red: '红色',
-        orange: '橙色',
-        yellow: '黄色',
-        green: '绿色',
-        cyan: '青色'
-      },
+      colors: simplifiedAgentsCopy.zh.avatar.colors,
       artwork: {
+        none: '无背景',
         title: '让它更美',
         selected: '已选',
         names: {
@@ -1147,17 +1257,9 @@ const zhHant: FirstTimeCopy = {
       subtitle: '交給它一項任務。它會了解你的工作方式，並在你離開時繼續進行。',
       back: '返回',
       color: '顏色',
-      colors: {
-        blue: '藍色',
-        violet: '紫色',
-        pink: '粉紅色',
-        red: '紅色',
-        orange: '橘色',
-        yellow: '黃色',
-        green: '綠色',
-        cyan: '青色'
-      },
+      colors: simplifiedAgentsCopy['zh-hant'].avatar.colors,
       artwork: {
+        none: '無背景',
         title: '讓它更美',
         selected: '已選',
         names: {
@@ -1310,17 +1412,9 @@ const ru: FirstTimeCopy = {
       subtitle: 'Дайте задачу. Hermes изучит, как вы работаете, и продолжит, пока вас нет.',
       back: 'Назад',
       color: 'Цвет',
-      colors: {
-        blue: 'Синий',
-        violet: 'Фиолетовый',
-        pink: 'Розовый',
-        red: 'Красный',
-        orange: 'Оранжевый',
-        yellow: 'Жёлтый',
-        green: 'Зелёный',
-        cyan: 'Голубой'
-      },
+      colors: simplifiedAgentsCopy.ru.avatar.colors,
       artwork: {
+        none: 'Без фона',
         title: 'Сделайте красиво',
         selected: 'Выбрано',
         names: {
@@ -1473,17 +1567,9 @@ const ar: FirstTimeCopy = {
       subtitle: 'أعطه مهمة. يتعلّم طريقة عملك ويواصل أثناء غيابك.',
       back: 'رجوع',
       color: 'اللون',
-      colors: {
-        blue: 'أزرق',
-        violet: 'بنفسجي',
-        pink: 'وردي',
-        red: 'أحمر',
-        orange: 'برتقالي',
-        yellow: 'أصفر',
-        green: 'أخضر',
-        cyan: 'سماوي'
-      },
+      colors: simplifiedAgentsCopy.ar.avatar.colors,
       artwork: {
+        none: 'بدون خلفية',
         title: 'اجعله جميلًا',
         selected: 'محدد',
         names: {
@@ -1600,7 +1686,7 @@ const ar: FirstTimeCopy = {
   }
 }
 
-const COPY: Record<BundledLocale, FirstTimeCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, FirstTimeCopy> = { en, fr, de, es, ja, ko, zh, 'zh-hant': zhHant, ru, ar }
 
 export const firstTimeCopy = redesignCopy('firstTime', COPY)
 

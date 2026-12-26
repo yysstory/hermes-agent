@@ -30,20 +30,20 @@ function leaves(english: unknown, resolved: unknown, path: string): [string, unk
 describe('redesign copy and language packs', () => {
   it('a pack for a language Hermes does not bundle translates the redesigned Settings home', () => {
     registerAppLocale(
-      'ko',
+      'pt',
       {
         translations: {
-          'redesign.settingsHome.rows.appearance': '화면',
-          'redesign.settingsHome.sections.account.title': '계정 및 데이터'
+          'redesign.settingsHome.rows.appearance': 'Aparência',
+          'redesign.settingsHome.sections.account.title': 'Conta e dados'
         }
       },
       'backend'
     )
 
-    const copy = settingsHomeCopy('ko')
+    const copy = settingsHomeCopy('pt')
 
-    expect(copy.rows.appearance).toBe('화면')
-    expect(copy.sections.account.title).toBe('계정 및 데이터')
+    expect(copy.rows.appearance).toBe('Aparência')
+    expect(copy.sections.account.title).toBe('Conta e dados')
     // A key the pack leaves out keeps the English copy, never an empty string.
     expect(copy.rows.about).toBe(settingsHomeCopy('en').rows.about)
   })

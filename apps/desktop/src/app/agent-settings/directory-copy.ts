@@ -3,6 +3,9 @@ import { redesignCopy } from '@/i18n/redesign-copy'
 import type { BundledLocale } from '@/i18n/types'
 
 interface AgentDirectoryCopy {
+  yourAgents: string
+  accountsAndKeys: string
+  sharedAccountsHint: string
   addSection: string
   createAgent: string
   importAgent: string
@@ -16,6 +19,9 @@ interface AgentDirectoryCopy {
 
 const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
   en: {
+    yourAgents: 'Your agents',
+    accountsAndKeys: 'AI accounts & keys',
+    sharedAccountsHint: 'Shared by all your agents. Managed in Settings.',
     addSection: 'Add section',
     importAgent: 'Import agent from file…',
     createAgent: 'Create agent',
@@ -28,6 +34,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   fr: {
+    yourAgents: 'Vos agents',
+    accountsAndKeys: 'Comptes et clés d’IA',
+    sharedAccountsHint: 'Partagés par tous vos agents. À gérer dans les réglages.',
     addSection: 'Ajouter une section',
     importAgent: 'Importer un agent depuis un fichier…',
     createAgent: 'Créer un agent',
@@ -40,6 +49,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   de: {
+    yourAgents: 'Deine Agenten',
+    accountsAndKeys: 'KI-Konten und Schlüssel',
+    sharedAccountsHint: 'Alle Agenten nutzen sie gemeinsam. Du verwaltest sie in den Einstellungen.',
     addSection: 'Abschnitt hinzufügen',
     importAgent: 'Agent aus Datei importieren…',
     createAgent: 'Agent erstellen',
@@ -52,6 +64,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   es: {
+    yourAgents: 'Tus agentes',
+    accountsAndKeys: 'Cuentas y claves de IA',
+    sharedAccountsHint: 'Se comparten con todos tus agentes y se gestionan en Ajustes.',
     addSection: 'Añadir sección',
     importAgent: 'Importar agente desde archivo…',
     createAgent: 'Crear agente',
@@ -63,7 +78,24 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
         'Organiza agentes bajo un encabezado, como Clientes. Después de crearla, usa el menú de un agente para moverlo aquí.'
     }
   },
+  ko: {
+    yourAgents: '내 에이전트',
+    accountsAndKeys: 'AI 계정 및 키',
+    sharedAccountsHint: '모든 에이전트가 함께 사용합니다. 설정에서 관리하세요.',
+    addSection: '섹션 추가',
+    importAgent: '파일에서 에이전트 가져오기…',
+    createAgent: '에이전트 만들기',
+    sectionDialog: {
+      title: '섹션 추가',
+      name: '섹션 이름',
+      create: '섹션 만들기',
+      helper: '“고객”처럼 제목을 붙여 에이전트를 묶어 정리합니다. 만든 뒤 에이전트 메뉴에서 이 섹션으로 옮기세요.'
+    }
+  },
   ja: {
+    yourAgents: '自分のエージェント',
+    accountsAndKeys: 'AI アカウントとキー',
+    sharedAccountsHint: 'すべてのエージェントで共有します。設定で管理できます。',
     addSection: 'セクションを追加',
     importAgent: 'ファイルからエージェントを読み込む…',
     createAgent: 'エージェントを作成',
@@ -76,6 +108,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   zh: {
+    yourAgents: '我的智能体',
+    accountsAndKeys: 'AI 账户与密钥',
+    sharedAccountsHint: '所有智能体共享，可在设置中管理。',
     addSection: '添加分区',
     importAgent: '从文件导入智能体…',
     createAgent: '创建智能体',
@@ -87,6 +122,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   'zh-hant': {
+    yourAgents: '我的智慧體',
+    accountsAndKeys: 'AI 帳號與金鑰',
+    sharedAccountsHint: '所有智慧體共用，可在設定中管理。',
     addSection: '新增分區',
     importAgent: '從檔案匯入智慧體…',
     createAgent: '建立智慧體',
@@ -98,6 +136,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   ru: {
+    yourAgents: 'Ваши агенты',
+    accountsAndKeys: 'Аккаунты и ключи ИИ',
+    sharedAccountsHint: 'Общие для всех ваших агентов. Управляются в настройках.',
     addSection: 'Добавить раздел',
     importAgent: 'Импортировать агента из файла…',
     createAgent: 'Создать агента',
@@ -110,6 +151,9 @@ const COPY: Record<BundledLocale, AgentDirectoryCopy> = {
     }
   },
   ar: {
+    yourAgents: 'وكلاؤك',
+    accountsAndKeys: 'حسابات الذكاء الاصطناعي والمفاتيح',
+    sharedAccountsHint: 'يستخدمها جميع وكلائك، ويمكنك إدارتها من الإعدادات.',
     addSection: 'إضافة قسم',
     importAgent: 'استيراد وكيل من ملف…',
     createAgent: 'إنشاء وكيل',

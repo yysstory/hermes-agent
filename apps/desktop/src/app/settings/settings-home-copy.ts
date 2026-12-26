@@ -270,6 +270,61 @@ const COPY: Record<BundledLocale, SettingsHomeCopy> = {
       advanced: 'Inicio, límites, importación y exportación, y otras opciones técnicas'
     }
   },
+  ko: {
+    description: {
+      firstVisit:
+        '모든 에이전트에 공통으로 적용되는 Hermes의 동작 방식을 정합니다. 에이전트별 설정은 해당 에이전트 페이지에 있습니다.',
+      dismissed:
+        '이 설정은 모든 에이전트에 적용됩니다. 사용하는 모델과 연결하는 제공업체는 에이전트마다 따로 설정합니다.'
+    },
+    agentSettingsLink: '에이전트 설정으로 이동',
+    banner: {
+      title: '이 설정은 모든 에이전트에 적용됩니다',
+      body: 'AI 모델, 지침, 도구, 언제 먼저 물어볼지는 에이전트마다 따로 설정합니다. 이런 설정은 에이전트 페이지에서 바꾸세요.',
+      dismiss: '확인',
+      agentSettings: '에이전트 설정으로 이동'
+    },
+    sections: {
+      account: {
+        title: '계정 및 데이터',
+        description: '로그인한 계정, 요금제, 사용량, 지난 대화.'
+      },
+      models: {
+        title: '모델',
+        description: '메인 모델, 대체 모델, 하위 에이전트, 제공업체 키를 선택합니다.'
+      },
+      look: {
+        title: '화면 및 알림',
+        description: 'Hermes의 화면과 알림 방식을 정합니다.'
+      },
+      computers: {
+        title: '내 컴퓨터',
+        description: '에이전트가 실행되는 곳과 Hermes의 작동 상태를 확인합니다.'
+      },
+      help: {
+        title: '도움말 및 고급',
+        description: "업데이트, 가이드, 고급 사용자용 옵션. 대부분은 '고급'을 쓸 일이 없습니다."
+      }
+    },
+    modelsRowLabel: '모델 및 대체 모델',
+    rows: {
+      billing: 'Nous 계정, 요금제, 결제',
+      usage: '모델별·에이전트별 AI 사용량',
+      sessions: '오래된 대화 보관과 새 대화 시작 위치',
+      models: '메인 모델, 대체 모델 순서, 하위 에이전트 위임, 보조 모델',
+      backup: '설정을 백업하거나 다른 컴퓨터로 옮기기',
+      providers: '현재 에이전트가 AI 모델에 접근할 때 쓰는 계정과 API 키 관리',
+      appearance: '라이트·다크, 글자 크기, 언어, 배경',
+      notifications: 'Hermes가 확인을 요청할 때의 알림과 소리',
+      keybinds: '자주 쓰는 작업의 단축키와 변경 방법',
+      gateway: '에이전트가 실행되는 컴퓨터 확인 및 새 컴퓨터 연결',
+      system: 'Hermes가 잘 실행되는지 확인 및 문제 해결',
+      about: '현재 버전 확인 및 최신 버전 받기',
+      documentation: 'Hermes 웹사이트의 가이드와 도움말',
+      plugins: '설치한 플러그인이 추가한 설정 페이지',
+      advanced: '시작, 한도, 가져오기·내보내기 등 기술적인 옵션'
+    }
+  },
   ja: {
     description: {
       firstVisit:

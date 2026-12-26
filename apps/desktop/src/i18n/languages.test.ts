@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
 import { TRANSLATIONS } from './catalog'
-import { DEFAULT_LOCALE, isLocale, isSupportedLocaleValue, LOCALE_OPTIONS, normalizeLocale } from './languages'
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  isSupportedLocaleValue,
+  LOCALE_OPTIONS,
+  normalizeLocale,
+  resolveInitialLocale
+} from './languages'
 
 describe('desktop i18n languages', () => {
   it('normalizes supported locale aliases', () => {
@@ -16,6 +23,13 @@ describe('desktop i18n languages', () => {
     expect(normalizeLocale('AR-SA')).toBe('ar')
     expect(normalizeLocale('Русский')).toBe('ru')
     expect(normalizeLocale('ES-419')).toBe('es')
+  })
+
+  it('uses Korean for regional OS tags and keeps an explicit choice across restarts', () => {
+    expect(resolveInitialLocale(null, 'ko-KR')).toBe('ko')
+    expect(resolveInitialLocale('KO_kr', 'en-US')).toBe('ko')
+    expect(resolveInitialLocale('en', 'ko-KR')).toBe('en')
+    expect(normalizeLocale('한국어')).toBe('ko')
   })
 
   it('falls back to English for empty or unsupported values', () => {

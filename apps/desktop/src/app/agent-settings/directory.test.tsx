@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { $apiRequestScope } from '@/api/client'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
+import { I18nProvider } from '@/i18n'
 import { en } from '@/i18n/en'
 import { queryClient } from '@/lib/query-client'
 import { $botMeta, $lastRoster } from '@/plugins/hermes-bots/data'
@@ -101,6 +102,23 @@ it('lands on the full-page Agents directory instead of auto-redirecting (HADESK-
   expect(screen.getByRole('button', { name: 'Research · Studio' })).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Research · Studio' }))
   expect(screen.getByLabelText('route').textContent).toBe('/settings?agentProfile=research&connection=beta')
+})
+
+it('localizes the shared accounts section and keeps its settings destination in Korean', () => {
+  render(
+    <I18nProvider configClient={null} initialLocale="ko">
+      <MemoryRouter>
+        <AgentDirectory onClose={vi.fn()} />
+        <Route />
+      </MemoryRouter>
+    </I18nProvider>,
+    { wrapper: withQueries }
+  )
+  expect(screen.getByText('내 에이전트')).toBeTruthy()
+  expect(screen.getByText('모든 에이전트')).toBeTruthy()
+  expect(screen.getByText('AI 계정 및 키')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: '설정에서 열기' }))
+  expect(screen.getByLabelText('route').textContent).toBe('/settings?tab=providers')
 })
 
 it('opens the shared AI accounts & keys row on Providers & Keys, not Account & Plan (HADESK-893)', () => {

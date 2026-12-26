@@ -43,6 +43,7 @@ import { isDefaultAgent } from './default-agent'
 import { useAgentDirectoryCopy } from './directory-copy'
 import { agentMachine } from './landing'
 import { NewAgentButton } from './new-agent-button'
+import { useAgentOverviewCopy } from './overview-copy'
 /** A short roster is scanned, not searched; the field appears once the list outgrows a glance. */
 const SEARCH_FROM = 9
 /** A card dragged toward a section carries its agent id under a type only this page's sections take,
@@ -374,6 +375,7 @@ function NewSectionButton() {
 export function AgentDirectory({ onClose }: { onClose: () => void }) {
   const { t } = useI18n()
   const copy = useAgentDirectoryCopy()
+  const overview = useAgentOverviewCopy()
   const frame = usePageFrameCopy()
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
@@ -439,7 +441,7 @@ export function AgentDirectory({ onClose }: { onClose: () => void }) {
           />
         )}
         <div className="agent-directory-sections">
-          <PageSection meta={visible.length} title="Your agents">
+          <PageSection meta={visible.length} title={copy.yourAgents}>
             {visible.length === 0 ? (
               <PanelEmpty title={t.commandCenter.noResults} />
             ) : sectionsOf ? (
@@ -448,19 +450,19 @@ export function AgentDirectory({ onClose }: { onClose: () => void }) {
               <AgentDirectoryGrid agents={visible} isDefault={isDefault} />
             )}
           </PageSection>
-          <PageSection title="All agents">
+          <PageSection title={t.commandCenter.allAgents}>
             <PageCard>
               <div className="agent-directory-shared-row">
                 <div className="agent-directory-card-copy">
-                  <span className="agent-directory-card-name">AI accounts &amp; keys</span>
-                  <span className="agent-directory-card-meta">Shared by all your agents. Managed in Settings.</span>
+                  <span className="agent-directory-card-name">{copy.accountsAndKeys}</span>
+                  <span className="agent-directory-card-meta">{copy.sharedAccountsHint}</span>
                 </div>
                 <button
                   className="agent-directory-settings-link"
                   onClick={() => navigate(`${SETTINGS_ROUTE}?tab=providers`)}
                   type="button"
                 >
-                  Open in Settings
+                  {overview.openInSettings}
                 </button>
               </div>
             </PageCard>

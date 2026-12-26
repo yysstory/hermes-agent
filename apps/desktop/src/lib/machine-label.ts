@@ -1,6 +1,11 @@
 /** The generic title a saved connection carries until a real machine name is known. */
 export const LOCAL_MACHINE_LABEL = 'This device'
 
+/** Translate the generic local title for display only. A remote may genuinely be named "This device". */
+export function displayMachineLabel(id: null | string, label: string, thisDevice: string): string {
+  return (id == null || id === 'local') && label === LOCAL_MACHINE_LABEL ? thisDevice : label
+}
+
 /** What a machine's untitled `default` agent reads as when the machine has no real name. */
 export const DEFAULT_AGENT_NAME = 'Hermes'
 

@@ -1,7 +1,17 @@
+import type { PortalAgentMaskId } from '@/lib/portal-profile-color'
+
 import { RU_NOUN } from './ru_plural'
 import type { BundledLocale } from './types'
 
 export interface SimplifiedAgentsCopy {
+  avatar: {
+    artwork: string
+    colorMask: string
+    invert: string
+    random: string
+    label: (n: number) => string
+    colors: Record<PortalAgentMaskId, string>
+  }
   title: string
   description: string
   chats: string
@@ -41,6 +51,23 @@ export interface SimplifiedAgentsCopy {
 
 export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> = {
   en: {
+    avatar: {
+      artwork: 'Agent artwork',
+      colorMask: 'Color mask',
+      invert: 'Invert',
+      random: 'Random artwork',
+      label: n => `Avatar ${n}`,
+      colors: {
+        blue: 'Blue',
+        violet: 'Violet',
+        pink: 'Pink',
+        red: 'Red',
+        orange: 'Orange',
+        yellow: 'Yellow',
+        green: 'Green',
+        cyan: 'Cyan'
+      }
+    },
     title: 'Redesigned interface',
     description: 'Use the new navigation, sidebar, and chat layout. Turn off to restore the classic interface.',
     chats: 'Chats',
@@ -72,6 +99,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   fr: {
+    avatar: {
+      artwork: 'Illustration de l’agent',
+      colorMask: 'Masque de couleur',
+      invert: 'Inverser',
+      random: 'Illustration aléatoire',
+      label: n => `Avatar ${n}`,
+      colors: {
+        blue: 'Bleu',
+        violet: 'Violet',
+        pink: 'Rose',
+        red: 'Rouge',
+        orange: 'Orange',
+        yellow: 'Jaune',
+        green: 'Vert',
+        cyan: 'Cyan'
+      }
+    },
     title: 'Interface repensée',
     description:
       'Utiliser la nouvelle navigation, la barre latérale et la disposition des discussions. Désactiver pour retrouver l’interface classique.',
@@ -104,6 +148,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   de: {
+    avatar: {
+      artwork: 'Agentenbild',
+      colorMask: 'Farbmaske',
+      invert: 'Umkehren',
+      random: 'Zufälliges Bild',
+      label: n => `Avatar ${n}`,
+      colors: {
+        blue: 'Blau',
+        violet: 'Violett',
+        pink: 'Pink',
+        red: 'Rot',
+        orange: 'Orange',
+        yellow: 'Gelb',
+        green: 'Grün',
+        cyan: 'Cyan'
+      }
+    },
     title: 'Neue Benutzeroberfläche',
     description:
       'Neue Navigation, Seitenleiste und Chatansicht verwenden. Ausschalten, um zur klassischen Oberfläche zurückzukehren.',
@@ -136,6 +197,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   es: {
+    avatar: {
+      artwork: 'Imagen del agente',
+      colorMask: 'Máscara de color',
+      invert: 'Invertir',
+      random: 'Imagen aleatoria',
+      label: n => `Avatar ${n}`,
+      colors: {
+        blue: 'Azul',
+        violet: 'Violeta',
+        pink: 'Rosa',
+        red: 'Rojo',
+        orange: 'Naranja',
+        yellow: 'Amarillo',
+        green: 'Verde',
+        cyan: 'Cian'
+      }
+    },
     title: 'Interfaz rediseñada',
     description:
       'Usar la nueva navegación, barra lateral y distribución del chat. Desactivar para volver a la interfaz clásica.',
@@ -167,7 +245,72 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
       other: 'Otro motivo'
     }
   },
+  ko: {
+    avatar: {
+      artwork: '에이전트 그림',
+      colorMask: '색상 마스크',
+      invert: '색상 반전',
+      random: '무작위 그림 선택',
+      label: n => `아바타 ${n}`,
+      colors: {
+        blue: '파랑',
+        violet: '보라',
+        pink: '분홍',
+        red: '빨강',
+        orange: '주황',
+        yellow: '노랑',
+        green: '초록',
+        cyan: '청록'
+      }
+    },
+    title: '새 인터페이스',
+    description: '새로운 탐색, 사이드바, 대화 레이아웃을 사용합니다. 끄면 기존 인터페이스로 돌아갑니다.',
+    chats: '대화',
+    agents: '에이전트',
+    settings: '에이전트 설정',
+    library: '라이브러리',
+    hideChats: '대화 숨기기',
+    showChats: '대화 표시',
+    hidePanel: '패널 숨기기',
+    showPanel: '패널 표시',
+    noChats: '아직 대화가 없습니다',
+    chatCount: n => `대화 ${n}개`,
+    chatCountAtLeast: n => `대화 ${n}개 이상`,
+    showAllChats: n => `모두 보기(${n})`,
+    showMoreChats: '더 보기',
+    switchBackToClassic: '기존 인터페이스로 돌아가기',
+    showFewerChats: '간략히 보기',
+    clearSearchToCollapse: '대화를 접으려면 검색을 지우세요',
+    feedbackTitle: '돌아가는 이유가 무엇인가요? (선택 사항)',
+    feedbackPlaceholder: '이유 선택',
+    feedbackThanks: '의견을 보내 주셔서 감사합니다.',
+    feedbackReasons: {
+      missing_chats: '내 대화를 찾지 못했습니다',
+      hard_to_navigate: '탐색하기가 더 어려웠습니다',
+      missing_features: '필요한 기능이 없었습니다',
+      prefer_classic: '기존 인터페이스가 더 좋습니다',
+      performance: '느리거나 버그가 있었습니다',
+      other: '기타'
+    }
+  },
   ja: {
+    avatar: {
+      artwork: 'エージェントの画像',
+      colorMask: 'カラーマスク',
+      invert: '反転',
+      random: '画像をランダムに選択',
+      label: n => `アバター ${n}`,
+      colors: {
+        blue: 'ブルー',
+        violet: 'バイオレット',
+        pink: 'ピンク',
+        red: 'レッド',
+        orange: 'オレンジ',
+        yellow: 'イエロー',
+        green: 'グリーン',
+        cyan: 'シアン'
+      }
+    },
     title: '新しいインターフェース',
     description:
       '新しいナビゲーション、サイドバー、チャットレイアウトを使用します。オフにすると従来のインターフェースに戻ります。',
@@ -200,6 +343,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   zh: {
+    avatar: {
+      artwork: '智能体图案',
+      colorMask: '颜色蒙版',
+      invert: '反色',
+      random: '随机图案',
+      label: n => `头像 ${n}`,
+      colors: {
+        blue: '蓝色',
+        violet: '紫色',
+        pink: '粉色',
+        red: '红色',
+        orange: '橙色',
+        yellow: '黄色',
+        green: '绿色',
+        cyan: '青色'
+      }
+    },
     title: '全新界面',
     description: '使用全新的导航、侧边栏和对话布局。关闭后恢复经典界面。',
     chats: '对话',
@@ -231,6 +391,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   'zh-hant': {
+    avatar: {
+      artwork: '智慧體圖案',
+      colorMask: '顏色遮罩',
+      invert: '反相',
+      random: '隨機圖案',
+      label: n => `頭像 ${n}`,
+      colors: {
+        blue: '藍色',
+        violet: '紫色',
+        pink: '粉紅色',
+        red: '紅色',
+        orange: '橘色',
+        yellow: '黃色',
+        green: '綠色',
+        cyan: '青色'
+      }
+    },
     title: '全新介面',
     description: '使用全新的導覽、側邊欄和對話版面。關閉後恢復經典介面。',
     chats: '對話',
@@ -262,6 +439,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   ru: {
+    avatar: {
+      artwork: 'Изображение агента',
+      colorMask: 'Цветовая маска',
+      invert: 'Инвертировать',
+      random: 'Случайное изображение',
+      label: n => `Аватар ${n}`,
+      colors: {
+        blue: 'Синий',
+        violet: 'Фиолетовый',
+        pink: 'Розовый',
+        red: 'Красный',
+        orange: 'Оранжевый',
+        yellow: 'Жёлтый',
+        green: 'Зелёный',
+        cyan: 'Голубой'
+      }
+    },
     title: 'Обновлённый интерфейс',
     description: 'Новая навигация, боковая панель и оформление чата. Выключите, чтобы вернуть классический интерфейс.',
     chats: 'Чаты',
@@ -293,6 +487,23 @@ export const simplifiedAgentsCopy: Record<BundledLocale, SimplifiedAgentsCopy> =
     }
   },
   ar: {
+    avatar: {
+      artwork: 'صورة الوكيل',
+      colorMask: 'قناع اللون',
+      invert: 'عكس الألوان',
+      random: 'صورة عشوائية',
+      label: n => `صورة رمزية ${n}`,
+      colors: {
+        blue: 'أزرق',
+        violet: 'بنفسجي',
+        pink: 'وردي',
+        red: 'أحمر',
+        orange: 'برتقالي',
+        yellow: 'أصفر',
+        green: 'أخضر',
+        cyan: 'سماوي'
+      }
+    },
     title: 'الواجهة الجديدة',
     description: 'استخدم التنقل والشريط الجانبي وتخطيط المحادثات الجديد. أوقف الخيار لاستعادة الواجهة الكلاسيكية.',
     chats: 'المحادثات',

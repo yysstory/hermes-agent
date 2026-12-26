@@ -6,12 +6,14 @@ import { NEW_SESSION_TITLE } from '@/lib/chat-runtime'
 
 import { SessionDraftTitle } from './session-draft-title'
 
-const shell = vi.hoisted(() => ({ portal: true }))
+const shell = vi.hoisted(() => ({ portal: true, newSession: 'New session' }))
 const drafts = vi.hoisted(() => ({ value: {} as Record<string, string> }))
 
 vi.mock('@/store/shell-variant', () => ({ usePortalShell: () => shell.portal }))
 vi.mock('@/i18n', () => ({
-  useI18n: () => ({ t: { sidebar: { row: { untitledPlaceholder: 'Untitled chat' } } } })
+  useI18n: () => ({
+    t: { sidebar: { nav: { 'new-session': shell.newSession }, row: { untitledPlaceholder: 'Untitled chat' } } }
+  })
 }))
 vi.mock('@/store/composer', () => {
   const $draftTitles = atom<Record<string, string>>({})
@@ -28,6 +30,7 @@ vi.mock('@/store/composer', () => {
 afterEach(() => {
   cleanup()
   shell.portal = true
+  shell.newSession = NEW_SESSION_TITLE
   drafts.value = {}
 })
 
@@ -43,6 +46,14 @@ describe('the unsent chat tab label (HADESK-587)', () => {
     render(<SessionDraftTitle scope={null} />)
 
     expect(screen.getByText(NEW_SESSION_TITLE)).toBeTruthy()
+  })
+
+  it('uses the translated New session action for a classic Korean draft', () => {
+    shell.portal = false
+    shell.newSession = '새 세션'
+    render(<SessionDraftTitle scope={null} />)
+
+    expect(screen.getByText('새 세션')).toBeTruthy()
   })
 
   it('shows a typed prompt while its tab is open without confirming the chat', () => {

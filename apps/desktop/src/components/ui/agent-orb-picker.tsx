@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Codicon } from '@/components/ui/codicon'
+import { useI18n } from '@/i18n'
 import { PORTAL_AGENT_MASKS, portalAgentSwatch } from '@/lib/portal-profile-color'
 import { clampAvatarIndex, PORTAL_AVATAR_COUNT } from '@/store/portal-agent-avatar'
 
@@ -36,9 +37,9 @@ export interface AgentOrbPickerProps {
 
 /** Shared artwork orb + 8-color mask + invert picker for Agent Settings and Bot Mode dialogs. */
 export function AgentOrbPicker({
-  artworkLabel = 'Agent artwork',
+  artworkLabel,
   color,
-  colorLabel = 'Color mask',
+  colorLabel,
   disableColors = false,
   index,
   inverted,
@@ -48,6 +49,7 @@ export function AgentOrbPicker({
   profile,
   showGrid = true
 }: AgentOrbPickerProps) {
+  const copy = useI18n().t.simplifiedAgents.avatar
   const currentMask = portalAgentSwatch(color)
   const clampedIndex = clampAvatarIndex(index)
   const gridRef = useRef<HTMLDivElement | null>(null)
@@ -72,10 +74,10 @@ export function AgentOrbPicker({
   return (
     <div className="portal-orb-picker" data-slot="agent-orb-picker">
       <div className="portal-orb-picker-controls">
-        <div aria-label={colorLabel} className="portal-orb-mask-row" role="group">
+        <div aria-label={colorLabel ?? copy.colorMask} className="portal-orb-mask-row" role="group">
           {PORTAL_AGENT_MASKS.map(mask => (
             <button
-              aria-label={mask.label}
+              aria-label={copy.colors[mask.id]}
               aria-pressed={mask.id === currentMask.id}
               className="portal-orb-mask-btn"
               disabled={disableColors && mask.id !== currentMask.id}
@@ -96,10 +98,10 @@ export function AgentOrbPicker({
             type="button"
             variant={inverted ? 'default' : 'secondary'}
           >
-            Invert
+            {copy.invert}
           </Button>
           <Button
-            aria-label="Random artwork"
+            aria-label={copy.random}
             className="text-sm"
             onClick={pickRandom}
             size="sm"
@@ -112,10 +114,10 @@ export function AgentOrbPicker({
       </div>
 
       {showGrid ? (
-        <div aria-label={artworkLabel} className="portal-orb-grid" ref={gridRef} role="group">
+        <div aria-label={artworkLabel ?? copy.artwork} className="portal-orb-grid" ref={gridRef} role="group">
           {ALL_AVATAR_INDICES.map(i => (
             <button
-              aria-label={`Avatar ${i + 1}`}
+              aria-label={copy.label(i + 1)}
               aria-pressed={i === clampedIndex}
               className="portal-orb-grid-item"
               key={i}

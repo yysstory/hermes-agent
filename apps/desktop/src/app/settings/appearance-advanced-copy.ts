@@ -123,6 +123,32 @@ const COPY: Record<BundledLocale, AppearanceAdvancedCopy> = {
     pricing: ['Precios de modelos', 'Muestra precios por millón de tokens en el selector de modelo.'],
     welcome: ['Pantalla de bienvenida', 'Logotipo e indicación en un chat vacío.']
   },
+  ko: {
+    groups: {
+      text: '텍스트',
+      chat: '대화',
+      layout: '레이아웃',
+      device: '이 기기'
+    },
+    interfaceScale: ['인터페이스 크기', '메뉴와 컨트롤의 크기를 조절합니다. Ctrl/Cmd + 및 −로도 조절할 수 있습니다.'],
+    chatFont: ['대화 글꼴', 'OpenDyslexic 같은 읽기 쉬운 글꼴로 바꿉니다.'],
+    textDirection: [
+      '텍스트 방향',
+      "'자동'은 각 문단의 첫 글자를 따릅니다. 코드는 항상 왼쪽에서 오른쪽으로 표시됩니다."
+    ],
+    toolCalls: ['도구 호출', "'간단'은 원본 데이터를 숨기고, '기술'은 입력과 출력을 모두 표시합니다."],
+    hideCodeDiffs: ['코드 변경 내용 숨기기', '파일을 편집하면 추가·삭제된 줄 수만 한 줄로 요약해 표시합니다.'],
+    linkPreviews: ['링크 미리보기', 'YouTube, X 같은 사이트의 미리보기를 표시합니다.'],
+    reactions: ['메시지 반응', '메시지에 이모지로 반응하고, 에이전트도 내 메시지에 반응합니다.'],
+    vibeHearts: ['하트 효과', '고맙다고 말하면 하트가 떠오릅니다.'],
+    bubble: ['메시지 말풍선 투명도', '0%이면 불투명하고, 100%이면 테두리만 남습니다.'],
+    collapseThinking: ['생각 과정 접기', '열어 보기 전까지 Hermes의 추론을 접어 둡니다.'],
+    density: ['간격', '목록과 사이드바에서 각 줄이 차지하는 공간입니다.'],
+    readingWidth: ['읽기 너비', '큰 모니터에서 대화 메시지와 입력창이 늘어나는 너비입니다.'],
+    timeline: ['대화 타임라인', '대화 오른쪽 가장자리에 표시되는 탐색 막대입니다.'],
+    pricing: ['모델 가격', '모델 선택기에 토큰 100만 개당 가격을 표시합니다.'],
+    welcome: ['시작 화면', '빈 대화에 표시되는 로고와 안내 문구입니다.']
+  },
   ja: {
     groups: { text: 'テキスト', chat: 'チャット', layout: 'レイアウト', device: 'このデバイス' },
     interfaceScale: ['画面の拡大率', 'メニューと操作部品のサイズです。Ctrl/Cmd と + / − でも変更できます。'],
@@ -222,6 +248,11 @@ const READING_WIDTH_LABELS: Record<BundledLocale, { comfortable: string; wide: s
   fr: { comfortable: 'Confortable', wide: 'Large', full: 'Plein' },
   de: { comfortable: 'Komfortabel', wide: 'Breit', full: 'Voll' },
   es: { comfortable: 'Cómodo', wide: 'Ancho', full: 'Completo' },
+  ko: {
+    comfortable: '보통',
+    wide: '넓게',
+    full: '전체 너비'
+  },
   ja: { comfortable: '標準', wide: 'ワイド', full: '全幅' },
   zh: { comfortable: '舒适', wide: '宽屏', full: '全宽' },
   'zh-hant': { comfortable: '舒適', wide: '寬螢幕', full: '全寬' },

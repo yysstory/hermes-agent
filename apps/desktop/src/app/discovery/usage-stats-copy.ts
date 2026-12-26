@@ -141,6 +141,33 @@ const es: UsageStatsCopy = {
   }
 }
 
+const ko: UsageStatsCopy = {
+  card: {
+    title: '사용 통계를 공유할까요?',
+    body: 'Hermes 사용 정보를 공유해 사용 환경 개선에 도움을 주세요.',
+    details: '세부 정보',
+    share: 'Nous와 공유',
+    decline: '공유 안 함',
+    later: '알림으로 옮기기'
+  },
+  dialog: {
+    title: 'Hermes 개선에 참여하기',
+    intro:
+      '사용 통계를 공유하면 버그를 찾고 잘 작동하는 부분을 파악하는 데 도움이 됩니다. 대화와 파일은 공유되지 않습니다.',
+    sending:
+      '데스크톱 레이아웃, 사이드바 스타일과 간격이 기본값일 때도 포함됩니다. 하루에 한 번 무작위 ID와 함께 전송하며 설정에서 언제든 끌 수 있습니다. 신규 설치 시 공유를 선택하면 기능 비교를 위해 일부 새 기능이 다른 사용자보다 늦게 제공될 수 있습니다.',
+    seeShared: '공유되는 내용 보기',
+    share: '통계 공유',
+    notNow: '나중에'
+  },
+  tray: {
+    title: '사용 통계를 공유할까요?',
+    description: 'Hermes 개선에 참여해 주세요. 대화와 파일은 공유되지 않습니다.',
+    action: '검토',
+    clear: '지우기'
+  }
+}
+
 const ja: UsageStatsCopy = {
   card: {
     title: '利用統計を共有しますか？',
@@ -273,7 +300,7 @@ const ar: UsageStatsCopy = {
   }
 }
 
-const COPY: Record<BundledLocale, UsageStatsCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, UsageStatsCopy> = { en, fr, de, es, ja, ko, zh, 'zh-hant': zhHant, ru, ar }
 
 export const usageStatsCopy = redesignCopy('usageStats', COPY)
 

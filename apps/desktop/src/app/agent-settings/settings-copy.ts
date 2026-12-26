@@ -216,6 +216,56 @@ const copy = {
       limits: 'Dónde se ejecutan los comandos de este agente y hasta dónde puede llegar cada ejecución.'
     }
   },
+  ko: {
+    general: '일반',
+    access: '접근 권한',
+    runtime: '런타임',
+    limits: '런타임 및 한도',
+    browser: '브라우저 및 로그인',
+    providers: '제공업체 및 키',
+    safety: '안전 및 승인',
+    invalid: '이 설정은 이 에이전트에 없습니다. 아래에서 섹션을 선택하세요.',
+    soulDescription: '일반 텍스트 또는 Markdown. 변경 사항은 새 대화부터 적용됩니다.',
+    characters: '글자 수',
+    voiceGroups: {
+      conversation: '대화',
+      listening: '듣기',
+      speaking: '말하기'
+    },
+    voiceAdvancedDescription: '녹음, 텍스트 변환, 제공업체 옵션',
+    sttNotReady: provider =>
+      `${provider}: 이 에이전트에서 아직 준비되지 않았습니다. 아래 설정을 완료해야 음성 입력이 작동합니다.`,
+    sttAutomatic: provider => `자동: ${provider}`,
+    sttAutomaticNone: '자동: 준비된 항목 없음',
+    sttAutomaticOff: '자동(음성 인식 꺼짐)',
+    sttNotInPlan: '요금제에 없음',
+    sttNothingReady:
+      '이 에이전트에서 실행할 수 있는 음성 인식 제공업체가 아직 없습니다. 하나를 설정해야 음성 입력이 작동합니다. 아래의 Local Whisper를 설정하거나 다른 제공업체를 선택하세요.',
+    sttOrApiKey: '또는 API 키를 사용하세요:',
+    sttNotEntitled:
+      '현재 Nous 요금제에는 음성 인식이 포함되어 있지 않습니다. 요금제를 변경하거나 다른 제공업체를 선택하세요.',
+    sttViewPlans: '요금제 보기',
+    voiceModeDescription:
+      '음성 통화에는 두 가지 방식이 있습니다. 실시간 음성(GPT-Live, Grok Voice, Gemini Live)은 실시간으로 대화하면서 실제 작업을 에이전트에 넘깁니다. 유료 이용 권한이 있는 Nous 계정, ChatGPT 또는 xAI 로그인, OpenAI·xAI·Gemini API 키 중 하나가 필요합니다(OpenAI API 키를 쓰면 음성 계층에 분당 $0.05가 청구되고, Nous 계정을 쓰면 크레딧이 초 단위로 차감됩니다). 음성 대화(실시간 아님)는 아래의 음성 인식과 음성 합성 설정을 사용해 말을 듣고, 에이전트가 답하면 그 응답을 읽어 줍니다.',
+    descriptions: {
+      general: '이름, 색상, 이 에이전트가 실행되는 위치입니다.',
+      instructions: '이 에이전트의 시스템 프롬프트와 페르소나입니다. 새 대화는 모두 이 내용을 바탕으로 시작합니다.',
+      model: '이 에이전트가 쓰는 모델과, 그중 하나가 실패했을 때의 동작입니다.',
+      chat: '이 에이전트가 대화하는 방식과, 사용자가 보낸 내용을 처리하는 방식입니다.',
+      memory: '대화가 바뀌어도 이 에이전트가 기억하는 내용과, 긴 대화를 다루는 방식입니다.',
+      voice: '이 에이전트가 듣고 말하는 방식입니다.',
+      tools: '이 에이전트가 쓰면 안 되는 도구는 끄세요.',
+      skills: '이 에이전트가 쓸 수 있는 스킬을 선택하세요.',
+      plugins: '이 에이전트에 설치된 플러그인입니다.',
+      messaging: 'Hermes 밖에서 이 에이전트와 대화할 수 있는 채널입니다.',
+      schedules: '이 에이전트가 일정에 따라 실행하는 작업과, 그 결과를 보내는 곳입니다.',
+      safety: '이 에이전트가 먼저 확인을 구하는 경우와, 볼 수 있고 접근할 수 있는 범위입니다.',
+      browser: '이 에이전트가 쓸 수 있는 저장된 로그인 정보와 브라우저 동작 방식입니다.',
+      providers: '이 에이전트가 모델에 연결할 때 쓰는 계정과 키입니다.',
+      workspace: '이 에이전트가 작업하는 위치와 코드 실행 방식입니다.',
+      limits: '이 에이전트의 명령이 실행되는 위치와 한 번 실행할 때의 한도입니다.'
+    }
+  },
   ja: {
     general: '一般',
     access: 'アクセス',
@@ -446,6 +496,7 @@ const duplicate = {
   fr: 'Dupliquer',
   de: 'Duplizieren',
   es: 'Duplicar',
+  ko: '복제',
   ja: '複製',
   zh: '复制',
   'zh-hant': '複製',
@@ -559,6 +610,27 @@ const general = {
     defaultAgentDescription: 'Se usa en los chats nuevos cuando no eliges un agente.',
     isDefaultAgentDescription:
       'Se usa en los chats nuevos cuando no eliges un agente. Para cambiarlo, haz que otro agente sea el predeterminado.'
+  },
+  ko: {
+    identity: '기본 정보',
+    nameDescription: '에이전트 목록과 대화 상단에 표시됩니다.',
+    profile: '파일',
+    folder: '에이전트 폴더',
+    folderDescription: '이 에이전트의 설정, SOUL.md, 메모리가 저장되는 곳입니다.',
+    manage: '관리',
+    duplicateDescription: '이 에이전트를 복사해 새 에이전트를 만듭니다.',
+    deleteTitle: '에이전트 삭제',
+    deleteDescription: '이 에이전트와 설정을 영구적으로 제거합니다.',
+    color: '색상',
+    colorDescription: '목록에서 이 에이전트에 색을 입힙니다.',
+    colorSwatch: '색상',
+    envKeys: '환경 변수 및 키',
+    envKeysDescription: '이 에이전트의 .env 파일에 있는 변수와 API 키입니다.',
+    editKeys: '키 편집',
+    defaultAgent: '기본 에이전트',
+    defaultAgentDescription: '에이전트를 선택하지 않으면 새 대화에 사용됩니다.',
+    isDefaultAgentDescription:
+      '에이전트를 선택하지 않으면 새 대화에 사용됩니다. 바꾸려면 다른 에이전트를 기본으로 지정하세요.'
   },
   ja: {
     identity: 'ID',

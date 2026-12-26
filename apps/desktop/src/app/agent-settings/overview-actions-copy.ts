@@ -41,6 +41,15 @@ const copy = {
     copyPath: 'Copiar ruta de la carpeta del agente',
     defaultUnavailable: 'No se puede establecer un agente predeterminado para esta máquina en esta aplicación.'
   },
+  ko: {
+    disconnectedTitle: '{name} 연결 끊김',
+    disconnectedHelp: '다시 연결할 때까지 해당 채널에서 보낸 메시지는 이 에이전트에 전달되지 않습니다.',
+    duplicate: '에이전트 복제',
+    setDefault: '기본 에이전트로 지정',
+    openInNewWindow: '새 창에서 에이전트 열기',
+    copyPath: '에이전트 폴더 경로 복사',
+    defaultUnavailable: '이 앱에서는 해당 컴퓨터의 기본 에이전트를 지정할 수 없습니다.'
+  },
   ja: {
     disconnectedTitle: '{name} は切断されています',
     disconnectedHelp: '再接続するまで、そこで送信されたメッセージはこのエージェントに届きません。',

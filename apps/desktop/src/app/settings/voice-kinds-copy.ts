@@ -84,6 +84,25 @@ const copy = {
     menuChat: 'Las llamadas usan Voice Chat (no en vivo)',
     menuLiveHint: 'La voz en vivo necesita una cuenta de Nous con acceso de pago, iniciar sesión con ChatGPT o una clave de OpenAI, xAI o Gemini'
   },
+  ko: {
+    autoOption: '자동: 준비되면 실시간',
+    chatOption: '음성 대화(실시간 아님)',
+    callLive: engine => `통화 버튼을 누르면 ${engine} 실시간 음성이 시작됩니다.`,
+    callChat: '통화 버튼을 누르면 음성 대화(실시간 아님)가 시작됩니다.',
+    callNotReady: engine => `통화 버튼에 설정된 ${engine} 엔진이 아직 준비되지 않아 음성 대화로 통화합니다.`,
+    howToLive:
+      '아직 설정된 실시간 음성이 없습니다. 실시간으로 통화하려면 유료 이용 권한이 있는 Nous 계정으로 로그인하거나(GPT-Live가 이 계정으로 실행됨) 아래 엔진 중 하나를 준비하세요.',
+    ready: '준비됨',
+    readyNous: '준비됨: Nous에 로그인함',
+    notReady: '설정되지 않음',
+    needsSignInOrKey: (account, vendor) => `필요: ${account} 로그인 또는 ${vendor} API 키`,
+    needsNousOrSignInOrKey: (account, vendor) => `필요: Nous 로그인, ${account} 로그인 또는 ${vendor} API 키`,
+    needsKey: vendor => `필요: ${vendor} API 키`,
+    menuLive: engine => `통화에 실시간 음성 사용(${engine})`,
+    menuChat: '통화에 음성 대화 사용(실시간 아님)',
+    menuLiveHint:
+      '실시간 음성을 쓰려면 유료 이용 권한이 있는 Nous 계정, ChatGPT 로그인, 또는 OpenAI·xAI·Gemini 키가 필요합니다.'
+  },
   ja: {
     autoOption: '自動：準備できたらライブ',
     chatOption: 'Voice Chat（ライブではない）',

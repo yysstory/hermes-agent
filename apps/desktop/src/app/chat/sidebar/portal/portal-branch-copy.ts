@@ -38,6 +38,16 @@ const COPY: Record<BundledLocale, PortalBranchCopy> = {
     openParentChat: parentTitle => `開啟父對話：${parentTitle}`,
     untitledChat: '未命名對話'
   },
+  ko: {
+    moreBranches: count => `분기 ${count}개 더`,
+    branchOf: parentTitle => `${parentTitle}의 분기`,
+    branchedFrom: {
+      before: '분기 원본: ',
+      after: ''
+    },
+    openParentChat: parentTitle => `원본 대화 열기: ${parentTitle}`,
+    untitledChat: '제목 없는 대화'
+  },
   ja: {
     moreBranches: count => `他 ${count} 件のブランチ`,
     branchOf: parentTitle => `${parentTitle} から分岐`,

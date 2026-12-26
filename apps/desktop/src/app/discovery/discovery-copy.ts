@@ -341,6 +341,80 @@ const es: DiscoveryCopy = {
   formerlyLine: classic => `Antes ${classic}`
 }
 
+const ko: DiscoveryCopy = {
+  classicNames: {
+    sessions: '세션',
+    profiles: '프로필',
+    artifacts: '아티팩트',
+    cron: '크론 작업',
+    gateways: '게이트웨이'
+  },
+  tray: {
+    title: '알림',
+    unseen: '새 소식 있음',
+    empty: '지금은 새 소식이 없습니다.',
+    markAllRead: '모두 읽음으로 표시',
+    dismissNotification: '알림 지우기',
+    dismissNamed: headline => `알림 지우기: ${headline}`,
+    closeTray: '알림 창 닫기',
+    unread: '읽지 않음',
+    notifications: count => `알림 ${count}개`,
+    appUpdates: '앱 업데이트',
+    fromHermes: 'Hermes 소식',
+    opensInNewTab: '새 탭에서 열림',
+    openIntroduction: '소개 열기'
+  },
+  renameItem: {
+    title: 'Hermes가 새 모습으로 바뀌었습니다',
+    description: '내 작업이 있는 위치와 새 이름을 확인하세요',
+    action: '열기'
+  },
+  updateItem: {
+    title: '업데이트 있음',
+    description: '준비되면 설치하세요',
+    action: '업데이트'
+  },
+  routineResult: {
+    description: (agent, when) => `${agent} · ${when} 완료`,
+    action: '열기'
+  },
+  mobileApp: {
+    title: '휴대폰에서도 Hermes를 사용하세요',
+    description: '휴대폰에 iOS 또는 Android 앱을 설치하고 에이전트와 대화하세요.',
+    action: '앱 받기',
+    cloudDescription:
+      '휴대폰에서 에이전트와 대화하세요. 이용 중인 요금제에 Hermes Cloud가 포함되어 있습니다. 에이전트를 복사해 두면 항상 켜진 상태로 앱에서 바로 사용할 수 있습니다.',
+    cloudAction: '에이전트를 Hermes Cloud로 이전',
+    qrLabel: 'Hermes 모바일 앱 다운로드용 QR 코드'
+  },
+  newVersion: {
+    eyebrow: '업데이트 준비 완료',
+    title: 'Hermes 새 버전이 준비되었습니다',
+    description: '새 대화를 시작할 때 적용됩니다. 하던 작업은 사라지지 않습니다.',
+    notice: 'Hermes 새 버전이 준비되었습니다. 새 대화를 시작할 때 적용됩니다.',
+    refresh: '지금 새로고침',
+    later: '나중에'
+  },
+  renameSplash: {
+    eyebrow: '다시 오신 것을 환영합니다 / 바뀐 위치',
+    title: 'Hermes가 새 모습으로 바뀌었습니다',
+    subtitle: '이름은 새롭지만 개념은 그대로입니다. 항목을 선택하면 새 위치를 볼 수 있습니다.',
+    listLabel: '이름이 바뀐 항목',
+    renamed: (classic, current) => `${classic}의 새 이름: ${current}`,
+    lines: {
+      chats: '각 대화는 대화를 나눈 에이전트 아래에 있습니다',
+      agents: '설정과 메모리를 갖춘 나만의 전문가',
+      library: '에이전트가 만든 모든 것',
+      routines: '일정에 따라 계속 실행되는 작업',
+      machines: '에이전트가 실행되는 곳'
+    },
+    atLeast: count => `${count}+`,
+    footnote: '탐색 항목을 클릭하거나 Esc를 누르면 닫힙니다. 알림에서 다시 열 수 있습니다.',
+    done: '시작하기'
+  },
+  formerlyLine: classic => `이전 이름: ${classic}`
+}
+
 const ja: DiscoveryCopy = {
   classicNames: {
     sessions: 'セッション',
@@ -672,7 +746,7 @@ const ar: DiscoveryCopy = {
   formerlyLine: classic => `سابقًا ${classic}`
 }
 
-const COPY: Record<BundledLocale, DiscoveryCopy> = { en, fr, de, es, ja, zh, 'zh-hant': zhHant, ru, ar }
+const COPY: Record<BundledLocale, DiscoveryCopy> = { en, fr, de, es, ja, ko, zh, 'zh-hant': zhHant, ru, ar }
 
 export const discoveryCopy = redesignCopy('discovery', COPY)
 

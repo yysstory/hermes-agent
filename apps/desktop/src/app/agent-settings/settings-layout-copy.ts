@@ -192,6 +192,44 @@ const COPY: Record<BundledLocale, AgentSettingsLayoutCopy> = {
       vault: ['Contraseñas e inicios de sesión', 'Credenciales que puede usar el agente del navegador.']
     }
   },
+  ko: {
+    groups: {
+      responses: '응답',
+      memory: '메모리',
+      longChats: '긴 대화',
+      project: '프로젝트',
+      execution: '실행'
+    },
+    summaries: {
+      model: '하위 에이전트, 다중 모델 구성 등',
+      chat: '추가 대화 설정',
+      memory: '용량 및 압축 조정',
+      workspace: '저장소 탐색, 셸 환경, 파일 한도',
+      limits: '재시도, 시간 제한, 출력 한도',
+      safety: '승인 시간 제한, MCP 다시 불러오기 전 확인, 사설 URL 등',
+      browser: '사설 네트워크 접근, 로컬 URL 처리 방식 등',
+      providers: '사용자 지정 엔드포인트 및 환경 변수',
+      tools: '도구 모음, 도구 사용 강제 등 추가 도구 설정'
+    },
+    rows: {
+      'display.personality': ['성격', '새 대화의 기본 스타일입니다. 대화 중에도 말투를 조정할 수 있습니다.'],
+      'display.show_reasoning': ['추론 표시', '모델이 생각 과정을 공유할 때 표시되는 방식입니다.'],
+      'memory.memory_enabled': ['영구 메모리', '이후 대화에 도움이 되는 메모리를 오래 보관합니다.'],
+      'memory.user_profile_enabled': ['사용자 프로필', '사용자 선호 사항을 간략한 프로필로 유지합니다.'],
+      'memory.provider': ['메모리 제공업체', '메모리가 저장되는 곳입니다.'],
+      'context.engine': ['컨텍스트 엔진', '긴 대화를 모델의 컨텍스트 안에 유지하는 방식입니다.'],
+      'compression.enabled': ['자동 압축', '대화가 길어지면 오래된 컨텍스트를 요약합니다.'],
+      'stt.enabled': ['음성 인식', '음성 메시지를 텍스트로 변환합니다.'],
+      'stt.provider': ['음성 인식 제공업체', '말한 내용을 텍스트로 변환합니다.'],
+      'voice.auto_tts': ['응답 읽어 주기', '이 에이전트의 응답을 자동으로 읽어 줍니다.'],
+      'tts.provider': ['음성 합성 제공업체', '응답을 음성으로 바꿉니다.'],
+      'terminal.cwd': ['작업 디렉터리', '이 에이전트의 도구 및 터미널 작업에 쓰는 기본 폴더입니다.'],
+      'code_execution.mode': ['코드 실행 모드', '코드가 현재 프로젝트 안에서만 실행되도록 제한하는 정도입니다.'],
+      'terminal.backend': ['실행 백엔드', '터미널 명령이 실행되는 곳입니다.'],
+      'agent.max_turns': ['에이전트 최대 단계 수', '실행이 멈추기 전까지 허용되는 도구 호출 턴의 최대 횟수입니다.'],
+      vault: ['비밀번호 및 로그인', '브라우저 에이전트가 사용할 수 있는 인증 정보입니다.']
+    }
+  },
   ja: {
     groups: {
       responses: '応答',

@@ -401,6 +401,100 @@ const COPY: Record<BundledLocale, SettingsPagesCopy> = {
       reset: 'Restablecer…'
     }
   },
+  ko: {
+    archive: '보관',
+    newSessions: '새 대화',
+    hostIntro: {
+      notifications: {
+        browser: '탭이 백그라운드에 있을 때 Hermes가 확인을 요청하면 이 브라우저에서 알립니다.',
+        device: '앱이 백그라운드에 있을 때 Hermes가 확인을 요청하면 이 컴퓨터에서 알립니다.'
+      },
+      keybinds: {
+        browser: '이 브라우저의 키보드 단축키입니다. 단축키를 클릭하면 바꿀 수 있습니다.',
+        device: '이 컴퓨터의 키보드 단축키입니다. 단축키를 클릭하면 바꿀 수 있습니다.'
+      }
+    },
+    savedHere: {
+      browser: '이 브라우저에 저장됨',
+      device: '이 컴퓨터에 저장됨'
+    },
+    archiveChats: {
+      period: '보관 기준',
+      off: '안 함',
+      afterDays: days => `${days}일 후`,
+      archived: '보관된 대화',
+      archivedDesc: '대화를 보관 해제하거나 영구 삭제합니다.',
+      view: '보관함 표시',
+      hide: '보관함 숨기기'
+    },
+    intro: {
+      account: 'Nous 계정의 요금제, 크레딧, 결제 정보입니다. 로그인한 모든 기기에서 동일합니다.',
+      gateways:
+        '에이전트가 실행되는 곳과 Hermes가 연결할 수 있는 컴퓨터입니다. 연결한 컴퓨터에서 에이전트를 자동으로 찾습니다.',
+      sessions: '모든 에이전트의 대화 기록과 새 대화 시작 위치입니다.',
+      about: '이 앱과 컴퓨터의 버전 정보입니다.'
+    },
+    gateway: {
+      connectionMode: '연결 모드',
+      thisHost: 'Hermes 컴퓨터',
+      saved: '저장된 연결',
+      savedDesc: 'Hermes가 실행 중이고 이 앱이 연결할 수 있는 모든 컴퓨터입니다.',
+      manage: '관리',
+      advancedDesc: '원격 업데이트, 진단 등',
+      agents: count => `에이전트 ${count}개`
+    },
+    about: {
+      whatsNew: '새로운 기능',
+      checkForUpdates: '업데이트 확인',
+      detailsDesc: '빌드, 런타임, 설치 세부 정보'
+    },
+    keybinds: {
+      bindings: '단축키',
+      reset: '단축키를 기본값으로 초기화'
+    },
+    notifications: {
+      advancedDesc: '자주 발생하지 않는 알림',
+      browserAlerts: '브라우저 알림',
+      completionSound: '완료 소리'
+    },
+    account: {
+      planCredits: '요금제 및 크레딧'
+    },
+    schedules: {
+      scheduled: '예약됨',
+      scheduledDesc: '각 실행은 새로 시작하며, 선택한 곳에 결과를 올립니다.'
+    },
+    model: {
+      fallbacks: '대체 모델',
+      fallbacksDesc: '메인 모델이 실패하거나 요청 한도에 걸리면 순서대로 시도하는 예비 제공업체·모델 조합입니다.'
+    },
+    providers: {
+      addKey: '키 추가'
+    },
+    messaging: {
+      channels: '채널',
+      channelsDesc: '여기로 보낸 메시지는 이 에이전트에 전달됩니다.',
+      addChannel: '채널 추가',
+      manage: '관리',
+      reconnect: '다시 연결'
+    },
+    vault: {
+      credentials: '저장된 인증 정보',
+      credentialsDesc: '로그인 정보, 카드, 주소를 암호화해 저장합니다. 모델은 비밀번호를 볼 수 없습니다.',
+      managers: '비밀번호 관리자',
+      managersDesc: '세션마다 한 번 잠금을 해제하면 에이전트가 사용할 수 있습니다.',
+      offline: 'Hermes가 오프라인입니다. 다시 연결되면 저장된 인증 정보가 표시됩니다.'
+    },
+    configuration: {
+      title: '구성',
+      exportDesc: '이 에이전트의 설정을 JSON 파일로 다운로드합니다.',
+      importDesc: '이전에 내보낸 JSON 파일로 설정을 바꿉니다.',
+      resetDesc: '모든 설정을 Hermes 기본값으로 초기화합니다. 이 작업은 되돌릴 수 없습니다.',
+      export: '내보내기',
+      import: '가져오기',
+      reset: '초기화…'
+    }
+  },
   ja: {
     archive: 'アーカイブ',
     newSessions: '新しいチャット',

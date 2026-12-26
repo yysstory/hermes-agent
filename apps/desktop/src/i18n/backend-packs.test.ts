@@ -69,8 +69,9 @@ describe('syncBackendLocalePacks', () => {
     const request = backend(
       {
         languages: [
-          { id: 'ko', endonym: '한국어', rtl: false, source: 'bundled', surfaces: ['core', 'tui'] },
+          { id: 'pt', endonym: 'Português', rtl: false, source: 'bundled', surfaces: ['core', 'tui'] },
           { id: 'it', endonym: 'Italiano', rtl: false, source: 'plugin:hermes-lang-it', surfaces: ['core', 'desktop'] },
+          { id: 'ko', endonym: '한국어', rtl: false, source: 'bundled', surfaces: ['core', 'tui'] },
           { id: 'ja', endonym: '日本語', rtl: false, source: 'bundled', surfaces: ['core', 'tui'] },
           { id: 'uk', endonym: 'Українська' }
         ]
@@ -78,14 +79,16 @@ describe('syncBackendLocalePacks', () => {
       {}
     )
 
-    await syncBackendLocalePacks(request, 'ko')
+    await syncBackendLocalePacks(request, 'pt')
 
-    // Picking ko here would only paint English: it is not offered and not renderable.
-    expect(isRegisteredLocale('ko')).toBe(false)
-    expect(isSupportedLocaleValue('ko')).toBe(false)
-    expect(languageOptions().map(option => option.id)).not.toContain('ko')
+    // Picking pt here would only paint English: it is not offered and not renderable.
+    expect(isRegisteredLocale('pt')).toBe(false)
+    expect(isSupportedLocaleValue('pt')).toBe(false)
+    expect(languageOptions().map(option => option.id)).not.toContain('pt')
     // A pack with Desktop strings, a Desktop-bundled language, and a row without `surfaces` stay.
     expect(isRegisteredLocale('it')).toBe(true)
+    expect(resolveTranslations('ko').common.save).toBe('저장')
+    expect(languageOptions().filter(option => option.id === 'ko')).toHaveLength(1)
     expect(isRegisteredLocale('ja')).toBe(true)
     expect(isRegisteredLocale('uk')).toBe(true)
   })
@@ -95,21 +98,24 @@ describe('syncBackendLocalePacks', () => {
       {
         languages: [
           {
-            id: 'ko',
-            endonym: '한국어',
+            id: 'pt',
+            endonym: 'Português',
             rtl: false,
-            source: 'plugin:hermes-lang-ko',
+            source: 'plugin:hermes-lang-pt',
             surfaces: ['core', 'tui', 'desktop']
           }
         ]
       },
-      { ko: { 'settings.appearance.modelPricingTitle': '모델 가격' } }
+      { pt: { 'settings.appearance.modelPricingTitle': 'Preço do modelo' } }
     )
 
-    await syncBackendLocalePacks(request, 'ko')
+    await syncBackendLocalePacks(request, 'pt')
 
-    expect(languageOptions().find(option => option.id === 'ko')).toMatchObject({ endonym: '한국어', source: 'backend' })
-    expect(resolveTranslations('ko').settings.appearance.modelPricingTitle).toBe('모델 가격')
+    expect(languageOptions().find(option => option.id === 'pt')).toMatchObject({
+      endonym: 'Português',
+      source: 'backend'
+    })
+    expect(resolveTranslations('pt').settings.appearance.modelPricingTitle).toBe('Preço do modelo')
   })
 
   it('is silent on a backend that predates the i18n methods and leaves the registry alone', async () => {

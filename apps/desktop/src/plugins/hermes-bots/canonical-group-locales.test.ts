@@ -37,6 +37,7 @@ it.each(localDevice)('uses natural local-device wording and preserves remote nam
 
 const bannedTerms = {
   en: /\brooms?\b|gateway[- ]groups?|group driver|canonical|hosted room|RoomLink/iu,
+  ko: /채팅방|게이트웨이 그룹|그룹 드라이버|정규 그룹|호스팅된 방/iu,
   ja: /ルーム|部屋|ゲートウェイ(?:の)?グループ|グループの実行機能|正規の(?:グループ|チャット)|ホスト型/iu,
   zh: /房间|网关群组|群组运行程序|规范群|托管房间/iu,
   'zh-hant': /群聊|房間|閘道群組|群組執行程式|規範群|託管房間/iu,

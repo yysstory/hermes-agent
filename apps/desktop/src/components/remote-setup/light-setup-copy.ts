@@ -108,6 +108,27 @@ const copy: Record<BundledLocale, Copy> = {
     returnHelp: 'Une fois votre agent configuré sur le portail, actualisez la liste ici.',
     refreshList: 'Actualiser la liste des agents'
   },
+  ko: {
+    welcome: 'Hermes Agent에 오신 것을 환영합니다',
+    intro: 'Nous 계정을 만들거나 기존 계정으로 로그인하세요.',
+    other: 'Hermes를 사용하는 다른 방법',
+    selfHosted: '자체 호스팅 에이전트에 연결',
+    remoteTitle: '기존 Hermes에 연결',
+    remoteHelp: '이미 실행 중인 Hermes의 주소를 입력하세요.',
+    gateway: '컴퓨터 URL',
+    choose: '에이전트 선택',
+    search: '에이전트 검색',
+    noResults: '검색어와 일치하는 에이전트가 없습니다.',
+    selected: count => `${count}개 선택됨`,
+    signedIn: '로그인한 계정',
+    personal: '개인 계정',
+    switchAccount: '계정 전환',
+    signInAnother: '다른 계정으로 로그인',
+    choosePersonal: '브라우저에서 개인 계정을 선택하세요.',
+    emptyHelp: 'Nous Portal을 열어 이 계정에서 사용할 클라우드 에이전트를 설정하세요.',
+    returnHelp: '포털에서 에이전트를 설정한 뒤 여기서 목록을 새로고침하세요.',
+    refreshList: '에이전트 목록 새로고침'
+  },
   ja: {
     welcome: 'Hermes Agent へようこそ',
     intro: 'Nous アカウントを作成するか、既存のアカウントでサインインしてください。',

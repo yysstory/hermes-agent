@@ -9,6 +9,7 @@ import { newAgentTarget } from '@/app/agent-settings/new-agent-button'
 import { StableNavigateProvider } from '@/app/stable-navigate'
 import { RootTooltipProvider } from '@/components/ui/tooltip'
 import type { SessionInfo } from '@/hermes'
+import { I18nProvider } from '@/i18n'
 import { en } from '@/i18n/en'
 import { TOUCH_POINTER_QUERY } from '@/lib/touch-interaction'
 import { $botMeta, $lastRoster } from '@/plugins/hermes-bots/data'
@@ -1338,6 +1339,21 @@ it('HADESK-861: marks the agent row aria-current="page" only while its canonical
 
   expect(heading().hasAttribute('data-active-agent')).toBe(true)
   expect(row().getAttribute('aria-current')).toBeNull()
+})
+
+it('translates the default local machine heading but preserves custom local and remote names', () => {
+  $fleetRoster.set(null)
+  const tree = (name: string) => (
+    <I18nProvider configClient={null} initialLocale="ko">
+      {groupsTree([agent('local', 'default', name), agent('studio', 'ops', 'This device')])}
+    </I18nProvider>
+  )
+  const view = render(tree('This device'))
+  const labels = () =>
+    Array.from(view.container.querySelectorAll('[data-slot="gateway-heading"]'), row => row.textContent)
+  expect(labels()).toEqual(expect.arrayContaining([expect.stringContaining('이 기기'), expect.stringContaining('This device')]))
+  view.rerender(tree('Lab box'))
+  expect(labels()).toEqual(expect.arrayContaining([expect.stringContaining('Lab box'), expect.stringContaining('This device')]))
 })
 
 it('HADESK-439: merges null and local into one device heading and keeps DOM nodes mounted across null -> local', () => {

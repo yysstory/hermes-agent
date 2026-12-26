@@ -42,6 +42,7 @@ import { GROUP_SURFACE_FR } from './group-surface-fr'
 import { GROUP_SURFACE_RU } from './group-surface-ru'
 import { bind, type Bound } from './i18n-bind'
 import { type BotsMessages } from './i18n-messages'
+import { ko } from './ko'
 import { ROSTER_CHROME } from './roster-chrome-locales'
 import { getPluginCtx } from './shared'
 import { TEAMMATE_WAIT_LOCALES } from './teammate-wait-locales'
@@ -1752,6 +1753,7 @@ const zhHant: BotsMessages = {
 export const BOTS_LOCALES: PluginLocaleBundles = {
   en,
   ja,
+  ko,
   zh,
   'zh-hant': zhHant,
   ar: { canonical: CANONICAL_GROUP_LOCALES.ar, crossGateway: CROSS_GATEWAY_GROUP_LOCALES.ar, ...GROUP_SURFACE_AR },

@@ -22,6 +22,16 @@
 
 <p align="center" dir="ltr"><strong>English</strong> · <a href="README.es.md">Español</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ur-pk.md">اردو</a></p>
 
+> **한국어 번역 출처 · Korean localization credits**
+>
+> Dante Labs가 [hermes-lang-ko 0.2.4](https://github.com/dandacompany/hermes-lang-ko/tree/454364157cc7cad777d3c534ab19be2ff866cf39)의 한국어 번역을 만들었습니다.
+> 이 브랜치의 한국어 문구 대부분은 KimDaeHwan99와 기여자들이 이 번역을 다듬고 확장한 [hermes-lang-ko-plus 0.4.21](https://github.com/KimDaeHwan99/hermes-lang-ko-plus/tree/f8f03e959fb5d489432b44db56f7ad249b744beb)에서 가져왔습니다.
+> yysstory의 요청으로 OpenAI Codex가 기존 화면과 새 화면에 이 번역을 통합하고, 기본 플러그인 번역과 테스트를 추가했습니다.
+>
+> Most Korean text comes from **hermes-lang-ko-plus** by KimDaeHwan99 and contributors, based on **hermes-lang-ko** by Dante Labs.
+> At yysstory’s request, OpenAI Codex integrated the translations into both Desktop layouts, translated built-in plugin text and added tests.
+> [저작권 고지 및 MIT 라이선스 · Copyright notices and MIT license](apps/desktop/src/i18n/ko.LICENSE)
+
 Hermes remembers your preferences, searches past conversations, and turns complex tasks into reusable skills. Run it on your laptop or a server and pick up the conversation from your phone.
 
 <details>
